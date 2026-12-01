@@ -21,8 +21,8 @@ fx does not read that policy, so the wrappers instruct it to wait for a request.
 ## Managed configuration and writable state
 
 - `~/.fx/mcp.json` is Nix-managed. Edit `mcp.json` here and rebuild to change
-  servers. Filesystem and memory are enabled; all other servers are disabled,
-matching OpenCode and Codex. fx refuses `/mcp add` and `/mcp remove` on this
+  servers. Clickstate, filesystem, and memory are enabled; all other servers are
+  disabled. fx refuses `/mcp add` and `/mcp remove` on this
   managed symlink. Use `vercel-fx mcp login <name>` for remote OAuth.
 - The custom Catppuccin Mocha theme is Nix-managed. `FX_THEME` selects it.
 - The package wrapper defaults `FX_AUTO_UPGRADE=0` to leave binary updates to

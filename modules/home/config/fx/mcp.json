@@ -13,9 +13,9 @@
       "oauth": {}
     },
     "clickstate": {
-      "enabled": false,
+      "enabled": true,
       "type": "http",
-      "url": "https://clickstate-mcp.vercel.sh/mcp"
+      "url": "https://clickstate-mcp.vercel.tools/mcp"
     },
     "blender": {
       "enabled": false,
