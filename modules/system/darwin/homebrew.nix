@@ -189,9 +189,7 @@
           "appcleaner"
           "cleanshot"
           "forklift"
-          "bloom"
           "ghostty"
-          "cmux"
           "iina"
           "thaw"
           "keka"
@@ -199,7 +197,6 @@
           "obsidian"
           "raycast"
           "vivaldi"
-          "vlc"
           "zen"
         ]
         ++ lib.optional (config.homebrewModules.developer && system == "aarch64-darwin") [
@@ -215,13 +212,10 @@
           "google-chrome"
           "gpg-suite"
           "ladybird"
-          "nosql-workbench"
           "obs"
           "orbstack"
-          "rapidapi"
           "safari-technology-preview"
           "utm"
-          "wezterm"
           "wireshark-app"
           "yaak"
           "yubico-authenticator"
@@ -296,7 +290,6 @@
           "plasticity"
         ]
         ++ lib.optional config.homebrewModules.ai [
-          "comfy"
           "grok-bot"
         ]
         ++ lib.optional config.homebrewModules.embedded [
