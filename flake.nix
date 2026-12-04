@@ -1,58 +1,24 @@
 {
   description = "NixOS and Darwin flakes";
-  inputs = {
-    # Darwin/macOS inputs
-    nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
-    nixpkgs-master.url = "github:nixos/nixpkgs";
-    # NixOS inputs
-    nixpkgs-nixos.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixpkgs-nixos-master.url = "github:nixos/nixpkgs";
-    # Nix user repository
-    nur.url = "github:nix-community/NUR";
-    # Atomic secret provisioning for NixOS based on sops
-    sops-nix = {
-      url = "github:Mic92/sops-nix";
-      inputs.nixpkgs.follows = "nixpkgs-nixos";
-    };
-    # Nix modules for darwin aka macOS
-    darwin = {
-      url = "github:lnl7/nix-darwin";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    # Manages configs links and home directory
-    home-manager = {
-      url = "github:nix-community/home-manager/master";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    disko = {
-      url = "github:nix-community/disko";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    hermes-agent = {
-      url = "github:NousResearch/hermes-agent";
-      inputs.nixpkgs.follows = "nixpkgs-nixos";
-    };
-    rex = {
-      url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";
-      # Rex dlopens the host's PAM modules: use the same glibc/PAM ABI as yun.
-      inputs.nixpkgs.follows = "nixpkgs-nixos";
-    };
-  };
 
-  outputs = inputs @ {
-    self,
-    nixpkgs,
-    nixpkgs-master,
-    nixpkgs-nixos,
-    nixpkgs-nixos-master,
-    nur,
-    sops-nix,
-    darwin,
-    home-manager,
-    disko,
-    hermes-agent,
-    rex,
-  }: let
+  outputs = {self, ...} @ args: let
+    inputs = (import ./.tack) {
+      overrides = args.tackOverrides or {};
+    };
+    inherit
+      (inputs)
+      nixpkgs
+      nixpkgs-master
+      nixpkgs-nixos
+      nixpkgs-nixos-master
+      nur
+      sops-nix
+      darwin
+      home-manager
+      disko
+      hermes-agent
+      rex
+      ;
     mkDarwin = import ./lib/mkdarwin.nix;
     mkNixOS = import ./lib/mknixos.nix;
 
