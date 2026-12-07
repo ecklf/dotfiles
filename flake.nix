@@ -143,6 +143,20 @@
         username = "nixos";
         extraModules = [
           hermes-agent.nixosModules.default
+          ({pkgs, ...}: {
+            services.hermes-agent.package = hermes-agent.packages.x86_64-linux.default.override {
+              pmPackages = pkgs.callPackage "${hermes-agent}/nix/pm-packages.nix" {
+                # Hermes's ELF header fix targets 0.19.2, not nixpkgs' default 0.15.2.
+                patchelf = pkgs.patchelf.overrideAttrs {
+                  version = "0.19.2";
+                  src = pkgs.fetchurl {
+                    url = "https://github.com/NixOS/patchelf/releases/download/0.19.2/patchelf-0.19.2.tar.gz";
+                    hash = "sha256-eMsmvaK4n6ur/hicL2UHJANA8apF3sLrSaOUc6UM7qE=";
+                  };
+                };
+              };
+            };
+          })
           rex.nixosModules.default
         ];
         extraHomeModules = [];

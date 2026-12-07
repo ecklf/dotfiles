@@ -73,9 +73,9 @@
   },
   "rex": {
     "type": "tarball",
-    "url": "https://dl.superlogical.com/public/pkgs/rex/nix/snapshot.tar.gz",
-    "narHash": "sha256-qgzG2+e89bcHZx3IX/U00RVgEmaZ5ivkEhhQlB5VJho=",
-    "lastModified": 1796383858
+    "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3043.tar.gz",
+    "narHash": "sha256-ThDJM/2uAe6utb4ik9K8uJFqkhwX/tVCk1r+u4300Oo=",
+    "lastModified": 1796578951
   },
   "sops-nix": {
     "type": "github",

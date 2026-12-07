@@ -42,14 +42,16 @@
       acceptTerms = true;
       defaults = {
         email = config.homelab.acme.email;
-        dnsPropagationCheck = true;
+        dnsAuthoritativePropagationCheck = true;
+        dnsRecursivePropagationCheck = true;
       };
       certs = {
         "${config.homelab.baseDomain}" = {
           extraDomainNames = ["*.${config.homelab.baseDomain}"];
           dnsProvider = config.homelab.acme.dnsProvider;
           environmentFile = config.sops.secrets."acme_yun".path;
-          dnsPropagationCheck = true;
+          dnsAuthoritativePropagationCheck = true;
+          dnsRecursivePropagationCheck = true;
           # Wait 120 seconds for DNS propagation (DuckDNS can be slow)
           # See other options on https://go-acme.github.io/lego/usage/cli/options/
           # Verify with `journalctl -u 'acme-*' -f`

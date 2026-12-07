@@ -46,12 +46,14 @@
     acceptTerms = true;
     defaults = {
       email = "ecklf@icloud.com";
-      dnsPropagationCheck = true;
+      dnsAuthoritativePropagationCheck = true;
+      dnsRecursivePropagationCheck = true;
     };
     certs."xiangji.duckdns.org" = {
       dnsProvider = "duckdns";
       environmentFile = config.sops.secrets.acme_kairos.path;
-      dnsPropagationCheck = true;
+      dnsAuthoritativePropagationCheck = true;
+      dnsRecursivePropagationCheck = true;
       extraLegoFlags = ["--cert.timeout" "300"];
     };
   };
