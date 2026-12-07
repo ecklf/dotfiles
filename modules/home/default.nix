@@ -8,25 +8,24 @@
 }: let
   inherit (pkgs.stdenv.hostPlatform) isDarwin;
   vercel-fx = pkgs.callPackage ./packages/vercel-fx.nix {};
-  # NUR's source build omits the patched Electron runtime and native Pixel modules.
-  # Use the complete upstream macOS bundle and preserve its code signatures.
-  terminalBrowser = let
-    package = pkgs.nur.repos.mio.terminal-browser;
-    releases = {
-      aarch64-darwin = {
-        platform = "darwin-arm64";
-        sha256 = "506de896300a78a972be8d344fd321a22daf2dd6d04bc9caacacb41eb6b807d7";
-      };
-      x86_64-darwin = {
-        platform = "darwin-x64";
-        sha256 = "a3c61044a72cf4c9a7c70f717855c7da02df7242a18c1d096fa548f19a1c86ee";
-      };
-    };
-    release = releases.${system};
-  in
+  # Package the complete upstream macOS bundle without NUR's source-build steps.
+  terminalBrowser =
     if isDarwin
-    then
-      package.overrideAttrs (old: rec {
+    then let
+      releases = {
+        aarch64-darwin = {
+          platform = "darwin-arm64";
+          sha256 = "506de896300a78a972be8d344fd321a22daf2dd6d04bc9caacacb41eb6b807d7";
+        };
+        x86_64-darwin = {
+          platform = "darwin-x64";
+          sha256 = "a3c61044a72cf4c9a7c70f717855c7da02df7242a18c1d096fa548f19a1c86ee";
+        };
+      };
+      release = releases.${system};
+    in
+      pkgs.stdenvNoCC.mkDerivation rec {
+        pname = "terminal-browser";
         version = "0.16.2";
         src = pkgs.fetchurl {
           url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v${version}/terminal-browser-${release.platform}.tar.gz";
@@ -39,26 +38,32 @@
           tar --extract --gzip --file "$src" --exclude='._*' --warning=no-unknown-keyword
           runHook postUnpack
         '';
-        pnpmDeps = null;
-        nativeBuildInputs = [];
-        postPatch = "";
         dontConfigure = true;
         dontBuild = true;
+        # Preserve upstream's code signatures.
         dontFixup = true;
         installPhase = ''
           runHook preInstall
           mkdir -p "$out/bin" "$out/share"
           cp -R . "$out/share/terminal-browser"
           root="$out/share/terminal-browser"
+          test -x "$root/bin/terminal-browser"
           test -x "$root/electron/terminal-browser.app/Contents/MacOS/terminal-browser"
           test -f "$root/browser/node_modules/@zenbu-labs/pixel-native-${release.platform}/pixel.node"
           test -x "$root/bin/native-scroll-helper"
           ln -s "$root/bin/terminal-browser" "$out/bin/terminal-browser"
           runHook postInstall
         '';
-        meta = old.meta // {sourceProvenance = [lib.sourceTypes.binaryNativeCode];};
-      })
-    else package;
+        meta = {
+          description = "Terminal Browser";
+          homepage = "https://github.com/zenbu-labs/terminal-browser";
+          license = lib.licenses.mit;
+          mainProgram = "terminal-browser";
+          platforms = builtins.attrNames releases;
+          sourceProvenance = [lib.sourceTypes.binaryNativeCode];
+        };
+      }
+    else pkgs.nur.repos.mio.terminal-browser;
   # MCP servers must not pick up generic Linux Node binaries installed by fnm.
   opencodeNpx = pkgs.writeShellApplication {
     name = "opencode-npx";
