@@ -415,7 +415,6 @@ in {
           pkgs.tealdeer # A very fast implementation of tldr in Rust
         ]
         ++ lib.optional config.home.modules.personal [
-          pkgs.stripe-cli # A command-line tool for Stripe
           pkgs.meilisearch # Powerful, fast, and an easy to use search engine
           pkgs.caddy # Fast and extensible multi-platform HTTP/1-2-3 web server with automatic HTTPS
           pkgs.mitmproxy # Man-in-the-middle proxy
