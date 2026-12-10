@@ -14,6 +14,9 @@
     ../../modules/system/nixos/services
   ];
 
+  # Tailscale 1.106+ enables hybrid post-quantum handshakes with compatible peers.
+  services.tailscale.package = pkgs.master.tailscale;
+
   homelab = {
     enable = true;
     baseDomain = "ecklf.duckdns.org";
