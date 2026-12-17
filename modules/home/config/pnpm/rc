@@ -1,4 +1,7 @@
 store-dir=~/Library/pnpm/store
 minimum-release-age-exclude[]=vercel
+minimum-release-age-exclude[]=@vercel/cli-support@69.2.0
 minimum-release-age-exclude[]=@vercel/tui
 minimum-release-age-exclude[]=@vercel/vc-native-linux-x64-musl
+minimum-release-age-exclude[]=@vercel/vc-native-win32-arm64@69.2.0
+minimum-release-age-exclude[]=@vercel/vc-native-win32-x64@69.2.0

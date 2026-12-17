@@ -12,6 +12,11 @@
       "url": "https://mcp.linear.app/mcp",
       "oauth": {}
     },
+    "slack": {
+      "enabled": true,
+      "type": "http",
+      "url": "https://mcp.slack.com/mcp"
+    },
     "clickstate": {
       "enabled": true,
       "type": "http",
