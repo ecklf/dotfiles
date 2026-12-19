@@ -75,17 +75,23 @@
   rexUsage = pkgs.writeShellScriptBin "rex-usage" ''
     exec ${pkgs.python3}/bin/python3 ${./config/rex/rex_usage.py} "$@"
   '';
-  # Temporary workaround for the incorrect OpenCode 2.2.5 dependency hash on Darwin.
-  opencode = pkgs.master.opencode.overrideAttrs (old: {
-    node_modules = old.node_modules.overrideAttrs (deps:
-      lib.optionalAttrs (
-        isDarwin
-        && old.version == "2.2.5"
-        && deps.outputHash == "sha256-xfOVcw1+waLVNhFDwzOtzxrUSQEogvn88YomydOlhwc="
-      ) {
-        outputHash = "sha256-dIveiaiPFGSItwLyeMuPDxTE9gpvvnlTCB/+nG24qCc=";
+  # Use upstream's CLI dependencies and build flags until nixpkgs catches up.
+  opencode = let
+    version = "2.6.4";
+    source = builtins.fetchTarball {
+      url = "https://github.com/anomalyco/opencode/archive/v${version}.tar.gz";
+      sha256 = "sha256-ZEY9ArUsUh+R+3W0oa65towQKpy74sgEuyYpKpNsfmc=";
+    };
+    node_modules = pkgs.master.callPackage "${source}/nix/node_modules.nix" {};
+  in
+    if lib.versionAtLeast pkgs.master.opencode.version version
+    then pkgs.master.opencode
+    else
+      pkgs.master.opencode.overrideAttrs (old: {
+        inherit version node_modules;
+        inherit (node_modules) src;
+        buildPhase = lib.replaceStrings ["--skip-install"] ["--skip-install --skip-ripgrep --skip-web-ui"] old.buildPhase;
       });
-  });
   smartSplits = pkgs.vimPlugins.smart-splits-nvim.overrideAttrs rec {
     version = "3.0.0";
     name = "vimplugin-smart-splits.nvim-${version}";

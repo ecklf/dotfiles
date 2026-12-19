@@ -7,26 +7,26 @@
   releases = {
     aarch64-darwin = {
       platform = "macos-aarch64";
-      sha256 = "f37eea7eaf248f7a75765fc3f71be77bcfbc43eaef5cbe76d721dadb97479cfe";
+      sha256 = "a1f799cb78d43198de20aa1eca492fdbcc9a291dbfa24b2a183a2f80fa81d3eb";
     };
     x86_64-darwin = {
       platform = "macos-x86_64";
-      sha256 = "becc6f68d42ff20606cd783b72630287ab92bc6eef2d700ed39de17d52b7dd3e";
+      sha256 = "5b839e25648152e8d434f834e93652a48e1c6ab0dd8be6ee838b6212f7097997";
     };
     aarch64-linux = {
       platform = "linux-aarch64";
-      sha256 = "432a343b7d0fb15dce454ab1e100401df1ee4f01fb1e689a64557e6b9a57ece5";
+      sha256 = "4577b9ee7bdd052a4ff77301b7205ddf39fad1ad7060a1535e9a9b18ef015bfa";
     };
     x86_64-linux = {
       platform = "linux-x86_64";
-      sha256 = "e4912040c1fb2a1cda4162fd8f40fc66aa80a1a0a306af6332b5426bdcac99b6";
+      sha256 = "60aed37d851e524c262187e4b7a3403ed6a85581f0dbf735a1f71b01467a22b1";
     };
   };
   release = releases.${stdenvNoCC.hostPlatform.system};
 in
   stdenvNoCC.mkDerivation rec {
     pname = "vercel-fx";
-    version = "0.0.18";
+    version = "0.0.21";
 
     src = fetchurl {
       url = "https://github.com/vercel-labs/fx/releases/download/v${version}/fx-${release.platform}.tar.gz";
