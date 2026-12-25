@@ -292,6 +292,7 @@
     pkgs.apfs-fuse
     pkgs.cryptsetup
     pkgs.git
+    pkgs.google-chrome
     pkgs.wget
     pkgs.curl
     pkgs.eza
