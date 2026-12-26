@@ -67,9 +67,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "NUR",
-    "rev": "24e106edd484d5ddcac97acc76a29fc6b4ff4e3c",
-    "narHash": "sha256-p9F9bNsHWv4r6UdJsr2rK7RtF8nnOP4kbkfLi7IBPyI=",
-    "lastModified": 1796390981
+    "rev": "8bc7a95a76282b9d6469456c6ba548373a870fef",
+    "narHash": "sha256-O7O7mbVvNvQ5kN0WAN2LqRm8N1/jZ//6l3jodR6OAmQ=",
+    "lastModified": 1798309387
   },
   "rex": {
     "type": "tarball",

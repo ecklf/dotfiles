@@ -293,6 +293,7 @@
     pkgs.cryptsetup
     pkgs.git
     pkgs.google-chrome
+    pkgs.nur.repos.GriefNorth.ps5upload
     pkgs.wget
     pkgs.curl
     pkgs.eza
