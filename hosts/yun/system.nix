@@ -294,6 +294,17 @@
     pkgs.git
     pkgs.google-chrome
     pkgs.nur.repos.GriefNorth.ps5upload
+    (pkgs.rustPlatform.buildRustPackage (finalAttrs: {
+      pname = "pkg-to-anyps5";
+      version = "0.2.6";
+      src = pkgs.fetchFromGitHub {
+        owner = "awake-devel";
+        repo = finalAttrs.pname;
+        tag = "v${finalAttrs.version}";
+        hash = "sha256-sFK+Rc1D54Wn5bdux6o798tHOWEGo3w9Kk+LrwmLHu8=";
+      };
+      cargoHash = "sha256-t4PdqgWUgBWK1yodb0tjYrhlGWXSN4gCgg17fkXh4TI=";
+    }))
     pkgs.wget
     pkgs.curl
     pkgs.eza
